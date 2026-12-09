@@ -19,9 +19,9 @@ import { logger } from "./utils/logger";
 const app = express();
 const PORT = process.env.PORT || 3000;
 
-// Trust proxy - IMPORTANT pour Railway, Render, Heroku, AWS, etc.
+// Trust proxy - IMPORTANT derriere un reverse proxy (Nginx Proxy Manager en prod)
 // Permet Ã  Express de lire correctement l'IP du client derriÃ¨re un proxy inverse
-// 1 = Faire confiance UNIQUEMENT au premier proxy (Railway)
+// 1 = Faire confiance UNIQUEMENT au premier proxy (Nginx Proxy Manager)
 // Cela empÃªche les attaquants de forger des headers X-Forwarded-For
 app.set("trust proxy", 1);
 
@@ -88,7 +88,7 @@ app.use(csrfProtection);
 
 // CORS sÃ©curisÃ©
 // Configuration flexible : utilise CORS_ORIGINS si dÃ©fini, sinon valeurs par dÃ©faut
-// Format CORS_ORIGINS: "https://mercilille.com,https://app.railway.app,http://localhost:5173"
+// Format CORS_ORIGINS: "https://mercilille.com,https://www.mercilille.com,http://localhost:5173"
 const allowedOrigins = process.env.CORS_ORIGINS
   ? process.env.CORS_ORIGINS.split(",")
       .map((origin) => origin.trim())
