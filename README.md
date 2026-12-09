@@ -824,7 +824,7 @@ Vérifier l'état du serveur
 
 #### Autres protections
 
-- ✅ **Trust proxy** configuré pour Railway/Render/Heroku
+- ✅ **Trust proxy** configuré pour le reverse proxy (Nginx Proxy Manager)
 - ✅ **Limite de taille des requêtes** : 5MB
 - ✅ **CORS** strictement configuré
 - ✅ **Logs sécurisés** sans données sensibles
@@ -993,6 +993,19 @@ La connexion MongoDB est gérée dans `src/config/database.ts` avec retry automa
 
 ## 🚀 Déploiement
 
+### Production (serveur auto-hébergé)
+
+L'API tourne sur le NAS dans un conteneur Docker construit avec le `Dockerfile`
+du repo (build TypeScript puis `node dist/index.js`), derrière Nginx Proxy Manager
+(HTTPS Let's Encrypt) sur `https://api.mercilille.com`. Le serveur redéploie
+automatiquement après chaque push sur `main`. Les variables d'environnement sont
+celles de `.env.example`, posées dans la config du conteneur.
+
+```bash
+docker build -t merci-lille-api .
+docker run -p 3000:3000 --env-file .env merci-lille-api
+```
+
 ### Render / Heroku
 
 1. **Créer le service web**
@@ -1049,7 +1062,7 @@ Utilisez MongoDB Atlas pour la production :
 #### Logs
 
 Les logs sont écrits dans la console. Utilisez un service comme :
-- **Railway** : Logs intégrés dans le dashboard
+- **Docker** : `docker logs <conteneur>` sur le serveur
 - **Render** : Logs intégrés
 - **Loggly**
 - **Papertrail**
